@@ -30,7 +30,7 @@ impl Grid {
     }
 
     // Problem condition say the grid will always be between (0,0) and (50, 50)
-    pub fn is_coordinate_on_grid(&self, coordinate: Coordinate) -> bool {
+    pub fn is_coordinate_on_grid(&self, coordinate: &Coordinate) -> bool {
         if coordinate.x < 0 || coordinate.y < 0 { // negative values are not allowed with Coordinate this case can not really happen
             return false;
         }
@@ -63,13 +63,13 @@ mod grid_tests {
     fn is_coordinate_on_grid_return_true() {
         let grid = Grid::new(Coordinate{x: 10, y: 10});
 
-        assert!(grid.is_coordinate_on_grid(Coordinate{ x: 2, y: 3 }));
+        assert!(grid.is_coordinate_on_grid(&Coordinate{ x: 2, y: 3 }));
     }
 
     #[test]
     fn is_coordinate_on_grid_return_false() {
         let grid = Grid::new(Coordinate{x: 10, y: 10});
 
-        assert!(!grid.is_coordinate_on_grid(Coordinate{ x: 20, y: 3 }));
+        assert!(!grid.is_coordinate_on_grid(&Coordinate{ x: 20, y: 3 }));
     }
 }
