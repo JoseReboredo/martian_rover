@@ -1,5 +1,5 @@
 use uuid::Uuid;
-use crate::domain::value_objects::Position;
+use crate::domain::value_objects::{Coordinate, Orientation, Position};
 
 pub struct Robot {
     pub id: Uuid,
@@ -35,7 +35,38 @@ impl Robot {
         self.position.orientation = self.position.orientation.rotate_right();
     }
 
-    // pub fn move_forward(self) -> Self {}
+    pub fn calculate_new_forward_position(self) -> Position {
+        match self.position.orientation {
+            Orientation::North => {
+                Position {
+                    coordinate: Coordinate { x: self.position.coordinate.x, y: self.position.coordinate.y + 1 },
+                    ..self.position
+                }
+            },
+            Orientation::West => {
+                Position {
+                    coordinate: Coordinate { x: self.position.coordinate.x - 1, y: self.position.coordinate.y },
+                    ..self.position
+                }
+            },
+            Orientation::South => {
+                Position {
+                    coordinate: Coordinate { x: self.position.coordinate.x, y: self.position.coordinate.y -1 },
+                    ..self.position
+                }
+            },
+            Orientation::East => {
+                Position {
+                    coordinate: Coordinate { x: self.position.coordinate.x + 1, y: self.position.coordinate.y },
+                    ..self.position
+                }
+            }
+        }
+    }
+
+    pub fn set_position(&mut self, position: Position) {
+        self.position = position;
+    }
 
     pub fn set_as_lost(&mut self) {
         self.lost = true;
@@ -102,4 +133,25 @@ mod robot_tests {
 
         assert!(robot.lost);
     }
+
+    macro_rules! calculate_new_forward_position_test {
+        ($name:ident, $x:expr, $y:expr, $orientation:expr, $expected_x:expr, $expected_y:expr) => {
+            #[test]
+            fn $name() {
+                let robot = Robot::new(
+                    Position { coordinate: Coordinate{x: $x, y: $y}, orientation: $orientation }
+                );
+
+                let new_position = robot.calculate_new_forward_position();
+
+                assert_eq!(new_position.coordinate.x, $expected_x);
+                assert_eq!(new_position.coordinate.y, $expected_y);
+            }
+        };
+    }
+
+    calculate_new_forward_position_test!(calculate_new_forward_position_works_moving_forward_north, 0, 3, Orientation::North, 0, 4);
+    calculate_new_forward_position_test!(calculate_new_forward_position_works_moving_forward_west, 2, 3, Orientation::West, 1, 3);
+    calculate_new_forward_position_test!(calculate_new_forward_position_works_moving_forward_south, 0, 3, Orientation::South, 0, 2);
+    calculate_new_forward_position_test!(calculate_new_forward_position_works_moving_forward_east, 0, 3, Orientation::East, 1, 3);
 }
