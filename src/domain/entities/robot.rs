@@ -6,7 +6,17 @@ pub struct Robot {
     position: Position,
 }
 
+// - Method — a function inside impl that takes self (self, &self, or &mut self) as its first parameter. Called with dot syntax: robot.turn_left().
+// - Associated function — a function inside impl that does not take self. Called through the type name: Orientation::new(...) style, Grid::new(...), etc. (new itself is the classic example.)
+//
+// Technically "method" is a subset of "associated function" in the spec's terminology, but in everyday use people say "method" specifically for the self-taking kind and "associated function" for the rest
+// — same split as your rotate_left(orientation: Orientation) vs rotate_left(self) conversation earlier, just naming the two categories.
+
 impl Robot {
+    pub fn new(position: Position) -> Self {
+        Self { id: Uuid::new_v4(), position }
+    }
+
     // - self — takes ownership, consumes the value. The caller's original binding is gone afterward (moved), unless the type is Copy.
     //   You use this when the method conceptually produces a new value from an old one — a transformation, not an in-place edit.
     //   Method chaining relies on this: robot.turn_left().turn_right() only works if turn_left returns something (Self) you can immediately call .turn_right() on.
@@ -40,6 +50,17 @@ mod robot_tests {
         };
 
         assert_eq!(robot.id, uuid);
+        assert_eq!(robot.position.coordinate.x, 0);
+        assert_eq!(robot.position.coordinate.y, 3);
+        assert_eq!(robot.position.orientation, Orientation::East);
+    }
+
+    fn instantiate_new_robot_using_new_method_works_properly() {
+        let robot = Robot::new(
+            Position { coordinate: Coordinate{x: 0, y: 3}, orientation: Orientation::East }
+        );
+
+        assert!(!robot.id.is_nil());
         assert_eq!(robot.position.coordinate.x, 0);
         assert_eq!(robot.position.coordinate.y, 3);
         assert_eq!(robot.position.orientation, Orientation::East);
