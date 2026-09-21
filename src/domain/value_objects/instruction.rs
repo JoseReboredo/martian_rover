@@ -1,6 +1,11 @@
 use std::str::FromStr;
 
-#[derive(Debug, PartialEq)]
+// PartialEq and Eq are two different traits
+// — PartialEq is "can compare,"
+// Eq is the stronger guarantee "equality is total/reflexive," which HashMap needs on top of PartialEq.
+// For a plain enum like this with no floating-point fields, deriving both together is always safe and normal.
+
+#[derive(Debug, PartialEq, Eq, Hash)]
 pub enum Instruction {
     L,
     R,
