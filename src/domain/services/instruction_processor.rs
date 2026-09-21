@@ -1,4 +1,5 @@
 use std::collections::HashMap;
+use crate::domain::entities::Grid;
 use crate::domain::entities::Robot;
 use crate::domain::services::strategies::{InstructionStrategy, LeftStrategy, RightStrategy, ForwardStrategy};
 use crate::domain::value_objects::Instruction;
@@ -8,13 +9,13 @@ pub struct InstructionProcessor {
 }
 
 impl InstructionProcessor {
-    pub fn new() -> Self {
+    pub fn new(grid: Grid) -> Self {
         // If HashMap::new() has no type annotation, the compiler infers the value type from your first insert call — Box::new(LeftStrategy) and "locks it in",
         // which is concretely Box<LeftStrategy>, not yet Box<dyn InstructionStrategy>. That inference sticks, so the second insert (a Box<RightStrategy>) doesn't match, and neither does the field it eventually gets assigned to.
         let mut strategies : HashMap<Instruction, Box<dyn InstructionStrategy>>= HashMap::new();
         strategies.insert(Instruction::L,  Box::new(LeftStrategy));
         strategies.insert(Instruction::R,  Box::new(RightStrategy));
-        strategies.insert(Instruction::F,  Box::new(ForwardStrategy));
+        strategies.insert(Instruction::F,  Box::new(ForwardStrategy::new(grid)));
 
         Self {
             strategies

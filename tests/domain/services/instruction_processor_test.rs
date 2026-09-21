@@ -1,10 +1,10 @@
-use martian_rover_rust::domain::entities::Robot;
+use martian_rover_rust::domain::entities::{Grid, Robot};
 use martian_rover_rust::domain::services::InstructionProcessor;
 use martian_rover_rust::domain::value_objects::{Coordinate, Instruction, Orientation, Position};
 
 #[test]
 fn process_instruction_left_works_properly() {
-    let processor = InstructionProcessor::new();
+    let processor = InstructionProcessor::new(Grid::new(Coordinate{x: 10, y: 10}));
     let mut robot = Robot::new(
         Position { coordinate: Coordinate{x: 0, y: 3}, orientation: Orientation::East }
     );
@@ -14,10 +14,9 @@ fn process_instruction_left_works_properly() {
     assert_eq!(robot.position.orientation, Orientation::North);
 }
 
-
 #[test]
 fn process_instruction_right_works_properly() {
-    let processor = InstructionProcessor::new();
+    let processor = InstructionProcessor::new(Grid::new(Coordinate{x: 10, y: 10}));
     let mut robot = Robot::new(
         Position { coordinate: Coordinate{x: 0, y: 3}, orientation: Orientation::South }
     );
@@ -25,4 +24,34 @@ fn process_instruction_right_works_properly() {
     processor.process(Instruction::R, &mut robot);
 
     assert_eq!(robot.position.orientation, Orientation::West);
+}
+
+#[test]
+fn process_instruction_forward_move_robot_forward() {
+    let processor = InstructionProcessor::new(Grid::new(Coordinate{x: 10, y: 10}));
+    let mut robot = Robot::new(
+        Position { coordinate: Coordinate{x: 1, y: 3}, orientation: Orientation::West }
+    );
+
+    processor.process(Instruction::F, &mut robot);
+
+    assert_eq!(robot.position.orientation, Orientation::West);
+    assert_eq!(robot.position.coordinate.x, 0);
+    assert_eq!(robot.position.coordinate.y, 3);
+    assert!(!robot.lost); // false
+}
+
+#[test]
+fn process_instruction_forward_set_robot_as_lost() {
+    let processor = InstructionProcessor::new(Grid::new(Coordinate{x: 10, y: 10}));
+    let mut robot = Robot::new(
+        Position { coordinate: Coordinate{x: 0, y: 3}, orientation: Orientation::West }
+    );
+
+    processor.process(Instruction::F, &mut robot);
+
+    assert_eq!(robot.position.orientation, Orientation::West);
+    assert_eq!(robot.position.coordinate.x, 0);
+    assert_eq!(robot.position.coordinate.y, 3);
+    assert!(robot.lost); // true
 }
