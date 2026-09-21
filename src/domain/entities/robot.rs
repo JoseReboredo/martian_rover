@@ -2,8 +2,8 @@ use uuid::Uuid;
 use crate::domain::value_objects::Position;
 
 pub struct Robot {
-    id: Uuid,
-    position: Position,
+    pub id: Uuid,
+    pub position: Position,
 }
 
 // - Method — a function inside impl that takes self (self, &self, or &mut self) as its first parameter. Called with dot syntax: robot.turn_left().
