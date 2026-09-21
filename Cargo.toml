@@ -2,6 +2,11 @@
 name = "martian_rover_rust"
 version = "0.1.0"
 edition = "2024"
+autotests = false
+
+[[test]]
+name = "integration_tests"
+path = "tests/integration_tests.rs"
 
 [dependencies]
 uuid = { version = "1.26.1", features = ["v4"] }
