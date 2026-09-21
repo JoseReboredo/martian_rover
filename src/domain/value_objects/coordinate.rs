@@ -1,7 +1,7 @@
 #[derive(Debug, PartialEq)]
 pub struct Coordinate {
-    pub x: u64,
-    pub y: u64,
+    pub x: i64, // we are allowing all type of Coordinate, the business logic won't be set here
+    pub y: i64,
 }
 
 #[cfg(test)]
