@@ -41,13 +41,13 @@ impl Grid {
 
         true
     }
-    
+
     pub fn add_scent(&mut self, position: Position) {
         self.scent_list.push(position);
     }
-    
+
     // The .contains() method in Rust compares by value, not by pointer.
-    // When you call slice.contains(&value) or vec.contains(&value), Rust implicitly uses the == operator (PartialEq). 
+    // When you call slice.contains(&value) or vec.contains(&value), Rust implicitly uses the == operator (PartialEq).
     // In Rust, comparing references or passing them into methods like .contains() automatically dereferences them to compare the underlying data ("deep equality" or "semantic equality")
     pub fn is_scent(&self, position: &Position) -> bool {
         self.scent_list.contains(&position)
@@ -84,7 +84,7 @@ mod grid_tests {
 
         assert!(!grid.is_coordinate_on_grid(&Coordinate{ x: 20, y: 3 }));
     }
-    
+
     #[test]
     fn add_scent_works_properly() {
         let mut grid = Grid::new(Coordinate{x: 10, y: 10});
@@ -93,7 +93,24 @@ mod grid_tests {
         assert_eq!(grid.scent_list.len(), 0);
 
         grid.add_scent(Position{coordinate:Coordinate{x: 2, y: 10},orientation: Orientation::North});
-        
+
         assert_eq!(grid.scent_list.len(), 1);
+    }
+
+    #[test]
+    fn is_scent_returns_true() {
+        let mut grid = Grid::new(Coordinate{x: 10, y: 10});
+        let pos = Position{coordinate:Coordinate{x: 2, y: 10},orientation: Orientation::North};
+        grid.add_scent(pos);
+
+        assert!(grid.is_scent(&pos))
+    }
+
+    #[test]
+    fn is_scent_returns_false() {
+        let mut grid = Grid::new(Coordinate{x: 10, y: 10});
+        let pos = Position{coordinate:Coordinate{x: 2, y: 10},orientation: Orientation::North};
+
+        assert!(!grid.is_scent(&pos))
     }
 }
