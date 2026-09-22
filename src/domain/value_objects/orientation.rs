@@ -14,15 +14,16 @@ pub enum OrientationError {
     UnKnown,
 }
 
-impl FromStr for Orientation {
-    type Err = OrientationError;
+// Implementing TryFrom means we get for free TryInto
+impl TryFrom<char> for Orientation {
+    type Error = OrientationError;
 
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "North" => Ok(Orientation::North),
-            "West" => Ok(Orientation::West),
-            "South" => Ok(Orientation::South),
-            "East" => Ok(Orientation::East),
+    fn try_from(c: char) -> Result<Self, Self::Error> {
+        match c {
+            'N' => Ok(Orientation::North),
+            'W' => Ok(Orientation::West),
+            'S' => Ok(Orientation::South),
+            'E' => Ok(Orientation::East),
             _ => Err(OrientationError::UnKnown)
         }
     }
@@ -59,23 +60,23 @@ impl Orientation {
 mod orientation_tests {
     use super::*;
 
-    macro_rules! test_from_str_works_properly {
+    macro_rules! test_try_from_works_properly {
         ($name:ident, $input:expr, $expected:expr) => {
             #[test]
             fn $name() {
-                assert_eq!(Orientation::from_str($input), Ok($expected));
+                assert_eq!(Orientation::try_from($input), Ok($expected));
             }
         };
     }
 
-    test_from_str_works_properly!(from_str_works_with_north, "North", Orientation::North);
-    test_from_str_works_properly!(from_str_works_with_west, "West", Orientation::West);
-    test_from_str_works_properly!(from_str_works_with_south, "South", Orientation::South);
-    test_from_str_works_properly!(from_str_works_with_east, "East", Orientation::East);
+    test_try_from_works_properly!(try_from_works_with_north, 'N', Orientation::North);
+    test_try_from_works_properly!(try_from_works_with_west, 'W', Orientation::West);
+    test_try_from_works_properly!(try_from_works_with_south, 'S', Orientation::South);
+    test_try_from_works_properly!(try_from_works_with_east, 'E', Orientation::East);
 
     #[test]
     fn from_str_returns_error_if_unknown_orientation() {
-        assert_eq!(Orientation::from_str("SouthEast"), Err(OrientationError::UnKnown));
+        assert_eq!(Orientation::try_from('I'), Err(OrientationError::UnKnown));
     }
 
     macro_rules! test_rotate_left_works_properly {
