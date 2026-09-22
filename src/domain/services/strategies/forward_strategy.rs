@@ -29,7 +29,7 @@ use crate::domain::services::strategies::{InstructionStrategy};
 //   at compile time — worth knowing about, but not something you'll hit here since your read (is_coordinate_on_grid) and write (add_scent) happen in separate, non-overlapping calls,
 //   not simultaneously.
 //
-//   RefCell<T> is only for use in single-threaded scenarios and will give you a compile-time error if you try using it in a multithreaded context. 
+//   RefCell<T> is only for use in single-threaded scenarios and will give you a compile-time error if you try using it in a multithreaded context.
 //
 // @see https://doc.rust-lang.org/book/ch15-05-interior-mutability.html
 pub struct ForwardStrategy {
@@ -45,6 +45,10 @@ impl ForwardStrategy {
 impl InstructionStrategy for ForwardStrategy {
     fn process(&self, robot: &mut Robot) {
         let new_position = robot.position.next();
+        if self.grid.borrow().is_scent(&robot.position) {
+            return;
+        }
+
         if self.grid.borrow().is_coordinate_on_grid(&new_position.coordinate) {
             robot.set_position(new_position);
         } else {

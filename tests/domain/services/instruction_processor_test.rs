@@ -59,3 +59,24 @@ fn process_instruction_forward_set_robot_as_lost_and_store_scent() {
     // Borrow issue due to the ownership of Grid injected into the Strategy.. keep like this for now.
     //assert_eq!(grid.is_scent(&robot.position), true);
 }
+
+#[test]
+fn process_instruction_forward_skip_instruction_if_position_stored_as_grid_scent() {
+    let mut grid = Grid::new(Coordinate{x: 10, y: 10});
+
+    let pos = Position { coordinate: Coordinate{x: 0, y: 10}, orientation: Orientation::West };
+    grid.add_scent(pos.clone());
+
+    let processor = InstructionProcessor::new(grid);
+    let mut robot = Robot::new(
+        Position { coordinate: Coordinate{x: 0, y: 10}, orientation: Orientation::West }
+    );
+
+
+    processor.process(Instruction::F, &mut robot);
+
+    assert_eq!(robot.position.orientation, Orientation::West);
+    assert_eq!(robot.position.coordinate.x, 0);
+    assert_eq!(robot.position.coordinate.y, 10);
+    assert!(!robot.lost); // false
+}
