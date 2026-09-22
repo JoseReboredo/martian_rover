@@ -1,4 +1,4 @@
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Copy, Clone)]
 pub struct Coordinate {
     pub x: i64, // we are allowing all type of Coordinate, the business logic won't be set here
     pub y: i64,

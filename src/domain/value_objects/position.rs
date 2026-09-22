@@ -1,5 +1,5 @@
 use crate::domain::value_objects::{Coordinate, Orientation};
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Copy, Clone)]
 pub struct Position {
     pub coordinate: Coordinate,
     pub orientation: Orientation,
