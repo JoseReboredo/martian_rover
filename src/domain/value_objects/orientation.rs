@@ -1,9 +1,31 @@
+use std::str::FromStr;
+
 #[derive(Debug, PartialEq, Copy, Clone)]
 pub enum Orientation {
     North,
     South,
     East,
     West,
+}
+
+#[derive(Debug, PartialEq)]
+pub enum OrientationError {
+    // Unknown instruction
+    UnKnown,
+}
+
+impl FromStr for Orientation {
+    type Err = OrientationError;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "North" => Ok(Orientation::North),
+            "West" => Ok(Orientation::West),
+            "South" => Ok(Orientation::South),
+            "East" => Ok(Orientation::East),
+            _ => Err(OrientationError::UnKnown)
+        }
+    }
 }
 
 impl Orientation {
@@ -36,6 +58,25 @@ impl Orientation {
 #[cfg(test)]
 mod orientation_tests {
     use super::*;
+
+    macro_rules! test_from_str_works_properly {
+        ($name:ident, $input:expr, $expected:expr) => {
+            #[test]
+            fn $name() {
+                assert_eq!(Orientation::from_str($input), Ok($expected));
+            }
+        };
+    }
+
+    test_from_str_works_properly!(from_str_works_with_north, "North", Orientation::North);
+    test_from_str_works_properly!(from_str_works_with_west, "West", Orientation::West);
+    test_from_str_works_properly!(from_str_works_with_south, "South", Orientation::South);
+    test_from_str_works_properly!(from_str_works_with_east, "East", Orientation::East);
+
+    #[test]
+    fn from_str_returns_error_if_unknown_orientation() {
+        assert_eq!(Orientation::from_str("SouthEast"), Err(OrientationError::UnKnown));
+    }
 
     macro_rules! test_rotate_left_works_properly {
         ($name:ident, $input:expr, $expected:expr) => {
