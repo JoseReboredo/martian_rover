@@ -44,8 +44,8 @@ impl ForwardStrategy {
 
 impl InstructionStrategy for ForwardStrategy {
     fn process(&self, robot: &mut Robot) {
-        let new_position = robot.position.next();
-        if self.grid.borrow().is_scent(&robot.position) {
+        let new_position = robot.get_position().next();
+        if self.grid.borrow().is_scent(&robot.get_position()) {
             return;
         }
 
@@ -59,7 +59,7 @@ impl InstructionStrategy for ForwardStrategy {
             // — so you can't move position out of it into scent_list (that would leave robot partially moved, which Rust won't allow through a borrow).
             // You need an independent, owned Position to push into the Vec, while robot keeps its own intact (a lost robot still needs a valid, usable position
             // — it's just frozen at its last spot). Cloning (duplicating the value rather than moving it) is exactly the right tool for that.
-            self.grid.borrow_mut().add_scent(robot.position.clone());
+            self.grid.borrow_mut().add_scent(robot.get_position().clone());
         }
     }
 }

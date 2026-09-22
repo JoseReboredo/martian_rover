@@ -108,7 +108,7 @@ mod grid_tests {
 
     #[test]
     fn is_scent_returns_false() {
-        let mut grid = Grid::new(Coordinate{x: 10, y: 10});
+        let grid = Grid::new(Coordinate{x: 10, y: 10});
         let pos = Position{coordinate:Coordinate{x: 2, y: 10},orientation: Orientation::North};
 
         assert!(!grid.is_scent(&pos))

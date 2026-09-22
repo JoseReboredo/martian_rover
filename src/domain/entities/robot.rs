@@ -2,9 +2,9 @@ use uuid::Uuid;
 use crate::domain::value_objects::{Coordinate, Orientation, Position};
 
 pub struct Robot {
-    pub id: Uuid,
-    pub position: Position,
-    pub lost: bool,
+    id: Uuid,
+    position: Position,
+    lost: bool,
 }
 
 // - Method — a function inside impl that takes self (self, &self, or &mut self) as its first parameter. Called with dot syntax: robot.turn_left().
@@ -39,9 +39,13 @@ impl Robot {
         self.position = position;
     }
 
+    pub fn get_position(&self) -> &Position { &self.position }
+
     pub fn set_as_lost(&mut self) {
         self.lost = true;
     }
+
+    pub fn is_lost(&self) -> bool { self.lost }
 }
 #[cfg(test)]
 mod robot_tests {
@@ -103,5 +107,14 @@ mod robot_tests {
         robot.set_as_lost();
 
         assert!(robot.lost);
+    }
+
+    #[test]
+    fn is_position_lost_returns_false_if_new_used() {
+        let robot = Robot::new(
+            Position { coordinate: Coordinate{x: 0, y: 3}, orientation: Orientation::East }
+        );
+
+        assert!(!robot.lost);
     }
 }
