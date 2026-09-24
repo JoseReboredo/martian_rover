@@ -1,11 +1,11 @@
-use std::env;
-use std::fs::File;
-use std::io::{BufRead, BufReader};
 use crate::application::commands::{InstructionsCommand, PositionCommand};
 use crate::application::robot_service::RobotService;
 use crate::domain::entities::Grid;
 use crate::domain::services::InstructionProcessor;
 use crate::domain::value_objects::Coordinate;
+use std::env;
+use std::fs::File;
+use std::io::{BufRead, BufReader};
 
 pub fn run() {
     let args: Vec<String> = env::args().collect();
@@ -20,18 +20,17 @@ pub fn run() {
     let mut first_line_parts = first_line.split_whitespace();
 
     // instantiating the Robot Service
-    let grid = Grid::new(
-        Coordinate {
-            x: first_line_parts.next().unwrap().parse().unwrap(),
-            y: first_line_parts.next().unwrap().parse().unwrap()
-        }
-    );
+    let grid = Grid::new(Coordinate {
+        x: first_line_parts.next().unwrap().parse().unwrap(),
+        y: first_line_parts.next().unwrap().parse().unwrap(),
+    });
 
     let robot_service = RobotService::new(InstructionProcessor::new(grid));
 
     while let Some(position_line) = lines.next() {
         let position_line = position_line.unwrap(); // ownership issue, we need to bind it to let
-        if position_line.trim().is_empty() { // skips blank lines
+        if position_line.trim().is_empty() {
+            // skips blank lines
             continue;
         }
 
@@ -42,10 +41,10 @@ pub fn run() {
             PositionCommand {
                 x: position_line_parts.next().unwrap().parse().unwrap(),
                 y: position_line_parts.next().unwrap().parse().unwrap(),
-                orientation: position_line_parts.next().unwrap().parse().unwrap()
+                orientation: position_line_parts.next().unwrap().parse().unwrap(),
             },
             InstructionsCommand {
-                command: instruction_line.unwrap()
+                command: instruction_line.unwrap(),
             },
         );
 

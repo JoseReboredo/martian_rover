@@ -1,5 +1,5 @@
-use uuid::Uuid;
 use crate::domain::value_objects::{Coordinate, Orientation, Position};
+use uuid::Uuid;
 
 pub struct Robot {
     id: Uuid,
@@ -15,7 +15,11 @@ pub struct Robot {
 
 impl Robot {
     pub fn new(position: Position) -> Self {
-        Self { id: Uuid::new_v4(), position, lost: false }
+        Self {
+            id: Uuid::new_v4(),
+            position,
+            lost: false,
+        }
     }
 
     // - self — takes ownership, consumes the value. The caller's original binding is gone afterward (moved), unless the type is Copy.
@@ -39,25 +43,32 @@ impl Robot {
         self.position = position;
     }
 
-    pub fn get_position(&self) -> &Position { &self.position }
+    pub fn get_position(&self) -> &Position {
+        &self.position
+    }
 
     pub fn set_as_lost(&mut self) {
         self.lost = true;
     }
 
-    pub fn is_lost(&self) -> bool { self.lost }
+    pub fn is_lost(&self) -> bool {
+        self.lost
+    }
 }
 #[cfg(test)]
 mod robot_tests {
-    use crate::domain::value_objects::{Coordinate, Orientation};
     use super::*;
+    use crate::domain::value_objects::{Coordinate, Orientation};
 
     #[test]
     fn instantiate_new_robot_works_properly() {
         let uuid = Uuid::new_v4();
         let robot = Robot {
             id: uuid,
-            position: Position { coordinate: Coordinate{x: 0, y: 3}, orientation: Orientation::East },
+            position: Position {
+                coordinate: Coordinate { x: 0, y: 3 },
+                orientation: Orientation::East,
+            },
             lost: false,
         };
 
@@ -68,9 +79,10 @@ mod robot_tests {
     }
 
     fn instantiate_new_robot_using_new_method_works_properly() {
-        let mut robot = Robot::new(
-            Position { coordinate: Coordinate{x: 0, y: 3}, orientation: Orientation::East }
-        );
+        let mut robot = Robot::new(Position {
+            coordinate: Coordinate { x: 0, y: 3 },
+            orientation: Orientation::East,
+        });
 
         assert!(!robot.id.is_nil());
         assert_eq!(robot.position.coordinate.x, 0);
@@ -80,9 +92,10 @@ mod robot_tests {
 
     #[test]
     fn turn_left_works_properly() {
-        let mut robot = Robot::new(
-            Position { coordinate: Coordinate{x: 0, y: 3}, orientation: Orientation::East }
-        );
+        let mut robot = Robot::new(Position {
+            coordinate: Coordinate { x: 0, y: 3 },
+            orientation: Orientation::East,
+        });
         robot.turn_left();
 
         assert_eq!(robot.position.orientation, Orientation::North);
@@ -90,9 +103,10 @@ mod robot_tests {
 
     #[test]
     fn turn_right_works_properly() {
-        let mut robot = Robot::new(
-            Position { coordinate: Coordinate{x: 0, y: 3}, orientation: Orientation::East }
-        );
+        let mut robot = Robot::new(Position {
+            coordinate: Coordinate { x: 0, y: 3 },
+            orientation: Orientation::East,
+        });
         robot.turn_right();
 
         assert_eq!(robot.position.orientation, Orientation::South);
@@ -100,9 +114,10 @@ mod robot_tests {
 
     #[test]
     fn set_as_lost_works() {
-        let mut robot = Robot::new(
-            Position { coordinate: Coordinate{x: 0, y: 3}, orientation: Orientation::East }
-        );
+        let mut robot = Robot::new(Position {
+            coordinate: Coordinate { x: 0, y: 3 },
+            orientation: Orientation::East,
+        });
 
         robot.set_as_lost();
 
@@ -111,9 +126,10 @@ mod robot_tests {
 
     #[test]
     fn is_position_lost_returns_false_if_new_used() {
-        let robot = Robot::new(
-            Position { coordinate: Coordinate{x: 0, y: 3}, orientation: Orientation::East }
-        );
+        let robot = Robot::new(Position {
+            coordinate: Coordinate { x: 0, y: 3 },
+            orientation: Orientation::East,
+        });
 
         assert!(!robot.lost);
     }

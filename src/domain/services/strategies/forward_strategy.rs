@@ -1,6 +1,6 @@
-use std::cell::RefCell;
 use crate::domain::entities::{Grid, Robot};
-use crate::domain::services::strategies::{InstructionStrategy};
+use crate::domain::services::strategies::InstructionStrategy;
+use std::cell::RefCell;
 
 //The error is something like "cannot borrow self.grid as mutable, as it is behind a & reference" (E0596), and here's why:
 //
@@ -33,12 +33,14 @@ use crate::domain::services::strategies::{InstructionStrategy};
 //
 // @see https://doc.rust-lang.org/book/ch15-05-interior-mutability.html
 pub struct ForwardStrategy {
-    grid: RefCell<Grid>
+    grid: RefCell<Grid>,
 }
 
 impl ForwardStrategy {
     pub fn new(grid: Grid) -> Self {
-        Self { grid: RefCell::new(grid) }
+        Self {
+            grid: RefCell::new(grid),
+        }
     }
 }
 
@@ -49,7 +51,11 @@ impl InstructionStrategy for ForwardStrategy {
             return;
         }
 
-        if self.grid.borrow().is_coordinate_on_grid(&new_position.coordinate) {
+        if self
+            .grid
+            .borrow()
+            .is_coordinate_on_grid(&new_position.coordinate)
+        {
             robot.set_position(new_position);
         } else {
             robot.set_as_lost();
@@ -59,7 +65,9 @@ impl InstructionStrategy for ForwardStrategy {
             // — so you can't move position out of it into scent_list (that would leave robot partially moved, which Rust won't allow through a borrow).
             // You need an independent, owned Position to push into the Vec, while robot keeps its own intact (a lost robot still needs a valid, usable position
             // — it's just frozen at its last spot). Cloning (duplicating the value rather than moving it) is exactly the right tool for that.
-            self.grid.borrow_mut().add_scent(robot.get_position().clone());
+            self.grid
+                .borrow_mut()
+                .add_scent(robot.get_position().clone());
         }
     }
 }

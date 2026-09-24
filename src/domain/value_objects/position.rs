@@ -8,30 +8,34 @@ pub struct Position {
 impl Position {
     pub fn next(&self) -> Position {
         match self.orientation {
-            Orientation::North => {
-                Position {
-                    coordinate: Coordinate { x: self.coordinate.x, y: self.coordinate.y + 1 },
-                    orientation: self.orientation,
-                }
+            Orientation::North => Position {
+                coordinate: Coordinate {
+                    x: self.coordinate.x,
+                    y: self.coordinate.y + 1,
+                },
+                orientation: self.orientation,
             },
-            Orientation::West => {
-                Position {
-                    coordinate: Coordinate { x: self.coordinate.x - 1, y: self.coordinate.y },
-                    orientation: self.orientation,
-                }
+            Orientation::West => Position {
+                coordinate: Coordinate {
+                    x: self.coordinate.x - 1,
+                    y: self.coordinate.y,
+                },
+                orientation: self.orientation,
             },
-            Orientation::South => {
-                Position {
-                    coordinate: Coordinate { x: self.coordinate.x, y: self.coordinate.y - 1 },
-                    orientation: self.orientation,
-                }
+            Orientation::South => Position {
+                coordinate: Coordinate {
+                    x: self.coordinate.x,
+                    y: self.coordinate.y - 1,
+                },
+                orientation: self.orientation,
             },
-            Orientation::East => {
-                Position {
-                    coordinate: Coordinate { x: self.coordinate.x + 1, y: self.coordinate.y },
-                    orientation: self.orientation,
-                }
-            }
+            Orientation::East => Position {
+                coordinate: Coordinate {
+                    x: self.coordinate.x + 1,
+                    y: self.coordinate.y,
+                },
+                orientation: self.orientation,
+            },
         }
     }
 }
@@ -43,7 +47,7 @@ mod position_tests {
     #[test]
     fn instantiate_position_works_properly() {
         let position = Position {
-            coordinate: Coordinate{x: 1, y: 2},
+            coordinate: Coordinate { x: 1, y: 2 },
             orientation: Orientation::North,
         };
 
@@ -56,7 +60,10 @@ mod position_tests {
         ($name:ident, $x:expr, $y:expr, $orientation:expr, $expected_x:expr, $expected_y:expr) => {
             #[test]
             fn $name() {
-                let position = Position { coordinate: Coordinate{x: $x, y: $y}, orientation: $orientation };
+                let position = Position {
+                    coordinate: Coordinate { x: $x, y: $y },
+                    orientation: $orientation,
+                };
 
                 let new_position = position.next();
 
@@ -66,8 +73,36 @@ mod position_tests {
         };
     }
 
-    next_position_test!(next_position_works_moving_forward_north, 0, 3, Orientation::North, 0, 4);
-    next_position_test!(next_position_works_moving_forward_west, 2, 3, Orientation::West, 1, 3);
-    next_position_test!(next_position_works_moving_forward_south, 0, 3, Orientation::South, 0, 2);
-    next_position_test!(next_position_works_moving_forward_east, 0, 3, Orientation::East, 1, 3);
+    next_position_test!(
+        next_position_works_moving_forward_north,
+        0,
+        3,
+        Orientation::North,
+        0,
+        4
+    );
+    next_position_test!(
+        next_position_works_moving_forward_west,
+        2,
+        3,
+        Orientation::West,
+        1,
+        3
+    );
+    next_position_test!(
+        next_position_works_moving_forward_south,
+        0,
+        3,
+        Orientation::South,
+        0,
+        2
+    );
+    next_position_test!(
+        next_position_works_moving_forward_east,
+        0,
+        3,
+        Orientation::East,
+        1,
+        3
+    );
 }

@@ -24,7 +24,7 @@ impl TryFrom<char> for Orientation {
             'W' => Ok(Orientation::West),
             'S' => Ok(Orientation::South),
             'E' => Ok(Orientation::East),
-            _ => Err(OrientationError::UnKnown)
+            _ => Err(OrientationError::UnKnown),
         }
     }
 }
@@ -41,7 +41,6 @@ impl From<Orientation> for char {
 }
 
 impl Orientation {
-
     // 1. rotate_left/rotate_right read more naturally as methods than as associated functions.
     // The more idiomatic shape is orientation.rotate_left() — i.e. pub fn rotate_left(self)
     // -> Orientation taking self by value instead of a free function taking orientation: Orientation as a parameter.

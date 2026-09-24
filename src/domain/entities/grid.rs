@@ -1,5 +1,5 @@
-use uuid::Uuid;
 use crate::domain::value_objects::{Coordinate, Position};
+use uuid::Uuid;
 
 pub struct Grid {
     id: uuid::Uuid,
@@ -23,7 +23,7 @@ impl Grid {
     pub fn new(upper_right: Coordinate) -> Self {
         Self {
             id: Uuid::new_v4(),
-            lower_left: Coordinate{ x: 0, y: 0 },
+            lower_left: Coordinate { x: 0, y: 0 },
             scent_list: Vec::new(),
             upper_right,
         }
@@ -31,7 +31,8 @@ impl Grid {
 
     // Problem condition say the grid will always be between (0,0) and (50, 50)
     pub fn is_coordinate_on_grid(&self, coordinate: &Coordinate) -> bool {
-        if coordinate.x < 0 || coordinate.y < 0 { // negative values are not allowed with Coordinate this case can not really happen
+        if coordinate.x < 0 || coordinate.y < 0 {
+            // negative values are not allowed with Coordinate this case can not really happen
             return false;
         }
 
@@ -56,14 +57,14 @@ impl Grid {
 
 #[cfg(test)]
 mod grid_tests {
-    use crate::domain::value_objects::Orientation;
     use super::*;
+    use crate::domain::value_objects::Orientation;
 
     #[test]
     fn instantiate_new_grid_works_properly() {
-        let grid = Grid::new(Coordinate{x: 10, y: 10});
+        let grid = Grid::new(Coordinate { x: 10, y: 10 });
 
-        assert!(!grid.id.is_nil());// check the value is set by default
+        assert!(!grid.id.is_nil()); // check the value is set by default
         assert_eq!(grid.lower_left.x, 0); // default value
         assert_eq!(grid.lower_left.y, 0); // default value
         assert_eq!(grid.upper_right.x, 10);
@@ -73,34 +74,40 @@ mod grid_tests {
 
     #[test]
     fn is_coordinate_on_grid_return_true() {
-        let grid = Grid::new(Coordinate{x: 10, y: 10});
+        let grid = Grid::new(Coordinate { x: 10, y: 10 });
 
-        assert!(grid.is_coordinate_on_grid(&Coordinate{ x: 2, y: 3 }));
+        assert!(grid.is_coordinate_on_grid(&Coordinate { x: 2, y: 3 }));
     }
 
     #[test]
     fn is_coordinate_on_grid_return_false() {
-        let grid = Grid::new(Coordinate{x: 10, y: 10});
+        let grid = Grid::new(Coordinate { x: 10, y: 10 });
 
-        assert!(!grid.is_coordinate_on_grid(&Coordinate{ x: 20, y: 3 }));
+        assert!(!grid.is_coordinate_on_grid(&Coordinate { x: 20, y: 3 }));
     }
 
     #[test]
     fn add_scent_works_properly() {
-        let mut grid = Grid::new(Coordinate{x: 10, y: 10});
+        let mut grid = Grid::new(Coordinate { x: 10, y: 10 });
 
         // empty list before adding a scent
         assert_eq!(grid.scent_list.len(), 0);
 
-        grid.add_scent(Position{coordinate:Coordinate{x: 2, y: 10},orientation: Orientation::North});
+        grid.add_scent(Position {
+            coordinate: Coordinate { x: 2, y: 10 },
+            orientation: Orientation::North,
+        });
 
         assert_eq!(grid.scent_list.len(), 1);
     }
 
     #[test]
     fn is_scent_returns_true() {
-        let mut grid = Grid::new(Coordinate{x: 10, y: 10});
-        let pos = Position{coordinate:Coordinate{x: 2, y: 10},orientation: Orientation::North};
+        let mut grid = Grid::new(Coordinate { x: 10, y: 10 });
+        let pos = Position {
+            coordinate: Coordinate { x: 2, y: 10 },
+            orientation: Orientation::North,
+        };
         grid.add_scent(pos);
 
         assert!(grid.is_scent(&pos))
@@ -108,8 +115,11 @@ mod grid_tests {
 
     #[test]
     fn is_scent_returns_false() {
-        let grid = Grid::new(Coordinate{x: 10, y: 10});
-        let pos = Position{coordinate:Coordinate{x: 2, y: 10},orientation: Orientation::North};
+        let grid = Grid::new(Coordinate { x: 10, y: 10 });
+        let pos = Position {
+            coordinate: Coordinate { x: 2, y: 10 },
+            orientation: Orientation::North,
+        };
 
         assert!(!grid.is_scent(&pos))
     }

@@ -9,7 +9,7 @@ use std::str::FromStr;
 pub enum Instruction {
     L,
     R,
-    F
+    F,
 }
 
 #[derive(Debug, PartialEq)]
@@ -26,7 +26,7 @@ impl FromStr for Instruction {
             "L" => Ok(Instruction::L),
             "R" => Ok(Instruction::R),
             "F" => Ok(Instruction::F),
-            _ => Err(InstructionError::UnKnown)
+            _ => Err(InstructionError::UnKnown),
         }
     }
 }
@@ -50,6 +50,9 @@ mod instruction_tests {
 
     #[test]
     fn from_str_return_error_on_unknown_instruction() {
-        assert_eq!(Instruction::from_str("B").unwrap_err(), InstructionError::UnKnown);
+        assert_eq!(
+            Instruction::from_str("B").unwrap_err(),
+            InstructionError::UnKnown
+        );
     }
 }

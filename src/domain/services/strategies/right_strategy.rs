@@ -1,5 +1,5 @@
 use crate::domain::entities::Robot;
-use crate::domain::services::strategies::{InstructionStrategy};
+use crate::domain::services::strategies::InstructionStrategy;
 
 pub struct RightStrategy;
 

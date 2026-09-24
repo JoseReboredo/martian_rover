@@ -1,4 +1,3 @@
-
 pub struct InstructionsCommand {
-    pub command: String
+    pub command: String,
 }
