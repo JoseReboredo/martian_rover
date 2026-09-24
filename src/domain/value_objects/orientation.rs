@@ -29,6 +29,17 @@ impl TryFrom<char> for Orientation {
     }
 }
 
+impl From<Orientation> for char {
+    fn from(orientation: Orientation) -> char {
+        match orientation {
+            Orientation::North => 'N',
+            Orientation::West => 'W',
+            Orientation::South => 'S',
+            Orientation::East => 'E',
+        }
+    }
+}
+
 impl Orientation {
 
     // 1. rotate_left/rotate_right read more naturally as methods than as associated functions.
@@ -78,6 +89,20 @@ mod orientation_tests {
     fn from_str_returns_error_if_unknown_orientation() {
         assert_eq!(Orientation::try_from('I'), Err(OrientationError::UnKnown));
     }
+
+    macro_rules! test_from_works_properly {
+        ($name:ident, $input:expr, $expected:expr) => {
+            #[test]
+            fn $name() {
+                assert_eq!(char::from($input), $expected);
+            }
+        };
+    }
+
+    test_from_works_properly!(from_works_with_north, Orientation::North, 'N');
+    test_from_works_properly!(from_works_with_west, Orientation::West, 'W');
+    test_from_works_properly!(from_works_with_south, Orientation::South, 'S');
+    test_from_works_properly!(from_works_with_east, Orientation::East, 'E');
 
     macro_rules! test_rotate_left_works_properly {
         ($name:ident, $input:expr, $expected:expr) => {
