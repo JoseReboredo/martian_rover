@@ -31,7 +31,7 @@ impl RobotService {
         });
 
         // to be able to iterate over a str by characters use chars()
-        for instruction in instructions.command.chars() {
+        for instruction in instructions.get_command().chars() {
             self.processor.process(
                 Instruction::from_str(&instruction.to_string()).unwrap(),
                 &mut robot,

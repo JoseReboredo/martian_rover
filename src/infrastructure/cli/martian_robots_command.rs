@@ -43,9 +43,7 @@ pub fn run() {
                 y: position_line_parts.next().unwrap().parse().unwrap(),
                 orientation: position_line_parts.next().unwrap().parse().unwrap(),
             },
-            InstructionsCommand {
-                command: instruction_line.unwrap(),
-            },
+            InstructionsCommand::new(instruction_line.unwrap(),).unwrap(),
         );
 
         // display result
