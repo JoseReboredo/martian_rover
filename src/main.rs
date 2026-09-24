@@ -1,7 +1,7 @@
-use crate::domain::value_objects::Position;
+use martian_rover_rust::infrastructure::cli::martian_robots_command;
 
 pub mod domain;
 
 fn main() {
-    println!("Hello, world!");
+    martian_robots_command::run();
 }
