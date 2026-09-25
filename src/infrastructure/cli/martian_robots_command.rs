@@ -38,11 +38,11 @@ pub fn run() {
         let instruction_line = lines.next().unwrap();
 
         let robot = robot_service.move_robot(
-            PositionCommand {
-                x: position_line_parts.next().unwrap().parse().unwrap(),
-                y: position_line_parts.next().unwrap().parse().unwrap(),
-                orientation: position_line_parts.next().unwrap().parse().unwrap(),
-            },
+            PositionCommand::new(
+                position_line_parts.next().unwrap().parse().unwrap(),
+                position_line_parts.next().unwrap().parse().unwrap(),
+                position_line_parts.next().unwrap().parse().unwrap(),
+            ).unwrap(),
             InstructionsCommand::new(instruction_line.unwrap(),).unwrap(),
         );
 

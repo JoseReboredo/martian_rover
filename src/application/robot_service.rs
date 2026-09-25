@@ -24,10 +24,10 @@ impl RobotService {
 
         let mut robot = Robot::new(Position {
             coordinate: Coordinate {
-                x: position_command.x,
-                y: position_command.y,
+                x: position_command.get_x(),
+                y: position_command.get_y(),
             },
-            orientation: Orientation::try_from(position_command.orientation).unwrap(),
+            orientation: Orientation::try_from(position_command.get_orientation()).unwrap(),
         });
 
         // to be able to iterate over a str by characters use chars()

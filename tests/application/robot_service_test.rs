@@ -18,14 +18,10 @@ fn move_robot_works_properly_without_loosing_the_robot() {
         y: 50,
     })));
 
-    let position_command = PositionCommand {
-        x: 0,
-        y: 0,
-        orientation: 'N',
-    };
+    let position_command = PositionCommand::new(0, 0, 'N');
     let instructions_command = InstructionsCommand::new("FFR".to_string());
 
-    let robot = service.move_robot(position_command, instructions_command.unwrap());
+    let robot = service.move_robot(position_command.unwrap(), instructions_command.unwrap());
 
     assert_eq!(robot.get_position().coordinate.x, 0);
     assert_eq!(robot.get_position().coordinate.y, 2);
@@ -47,14 +43,10 @@ fn move_robot_works_properly_ending_in_a_lost_robot() {
         y: 50,
     })));
 
-    let position_command = PositionCommand {
-        x: 1,
-        y: 2,
-        orientation: 'S',
-    };
+    let position_command = PositionCommand::new(1, 2, 'S');
     let instructions_command = InstructionsCommand::new("RLFFF".to_string());
 
-    let robot = service.move_robot(position_command, instructions_command.unwrap());
+    let robot = service.move_robot(position_command.unwrap(), instructions_command.unwrap());
 
     assert_eq!(robot.get_position().coordinate.x, 1);
     assert_eq!(robot.get_position().coordinate.y, 0);
@@ -79,14 +71,10 @@ fn move_robot_works_properly_skipping_instruction_due_to_stored_scent() {
 
     let service = RobotService::new(InstructionProcessor::new(grid));
 
-    let position_command = PositionCommand {
-        x: 0,
-        y: 3,
-        orientation: 'W',
-    };
+    let position_command = PositionCommand::new(0, 3, 'W');
     let instructions_command = InstructionsCommand::new("LLFFFLFLFL".to_string());
 
-    let robot = service.move_robot(position_command, instructions_command.unwrap());
+    let robot = service.move_robot(position_command.unwrap(), instructions_command.unwrap());
 
     assert_eq!(robot.get_position().coordinate.x, 2);
     assert_eq!(robot.get_position().coordinate.y, 3);
