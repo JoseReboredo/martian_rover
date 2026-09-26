@@ -1,3 +1,5 @@
+use std::fmt;
+
 #[derive(Debug, PartialEq)]
 pub struct PositionCommand {
     x: i64,
@@ -35,6 +37,17 @@ pub enum PositionCommandError {
     InvalidCoordinate,
     InvalidOrientation,
 }
+
+impl fmt::Display for PositionCommandError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            PositionCommandError::InvalidCoordinate => write!(f, "Instruction string must be at most 50 characters"),
+            PositionCommandError::InvalidOrientation => write!(f, "Non valid orientation"),
+        }
+    }
+}
+
+impl std::error::Error for PositionCommandError {}
 
 #[cfg(test)]
 mod position_command_test {
