@@ -1,4 +1,4 @@
-use crate::domain::value_objects::{Coordinate, Orientation, Position};
+use crate::domain::value_objects::Position;
 use uuid::Uuid;
 
 pub struct Robot {
@@ -78,8 +78,9 @@ mod robot_tests {
         assert_eq!(robot.position.orientation, Orientation::East);
     }
 
+    #[test]
     fn instantiate_new_robot_using_new_method_works_properly() {
-        let mut robot = Robot::new(Position {
+        let robot = Robot::new(Position {
             coordinate: Coordinate { x: 0, y: 3 },
             orientation: Orientation::East,
         });
